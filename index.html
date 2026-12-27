@@ -1,332 +1,189 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-NZ">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0d0d0d">
-<title>Allan Watson Photography</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #0d0d0d;
-    color: white;
-    font-family: 'Montserrat', sans-serif;
-    overflow-x: hidden;
-}
-
-/* ===========================
-   HERO SECTION (ENHANCED)
-   =========================== */
-
-.hero {
-    height: 100vh;
-    background:
-        linear-gradient(
-            180deg,
-            rgba(0, 0, 0, 0.18) 0%,
-            rgba(0, 0, 0, 0.20) 45%,
-            rgba(0, 0, 0, 0.40) 80%,
-            #0d0d0d 100%
-        ),
-        url('BareMilky.jpg') center 35% / cover no-repeat;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
-    background-attachment: fixed; /* subtle parallax */
-    opacity: 0;
-    animation: heroFadeIn 1.8s ease-out forwards;
-}
-
-@keyframes heroFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="Allan Watson Photography — capturing Hawke's Bay and beyond. Our website is being refreshed. Get in touch in the meantime.">
+  <title>Something Special Is Coming | Allan Watson Photography</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      color: #fff;
+      background: #080b10;
+      font-family: 'Montserrat', sans-serif;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    .page {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 48px 24px 30px;
+      text-align: center;
     }
-}
-
-.logo {
-    width: 220px;
-    max-width: 70%;
-    margin-bottom: 24px;
-    opacity: 0;
-    animation: logoFade 2.2s ease-out forwards;
-}
-
-@keyframes logoFade {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
+    .page::before {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background: url('/BareMilky.jpg') center 48% / cover no-repeat;
+      transform: scale(1.015);
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    .page::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(3,6,12,.30) 0%, rgba(3,6,12,.48) 45%, rgba(3,6,12,.82) 100%),
+        radial-gradient(ellipse at center, rgba(5,8,15,.10) 0%, rgba(5,8,15,.48) 100%);
     }
-}
-
-.tagline {
-    font-size: 1rem;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: #e0e0e0;
-    opacity: 0;
-    animation: taglineFade 2.6s ease-out forwards;
-}
-
-@keyframes taglineFade {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
+    .content {
+      width: min(100%, 760px);
+      padding: 24px 0 52px;
+      animation: appear 1.2s ease-out both;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    .logo {
+      display: block;
+      width: min(210px, 58vw);
+      height: auto;
+      max-height: 150px;
+      object-fit: contain;
+      margin: 0 auto 34px;
+      filter: drop-shadow(0 4px 24px rgba(0,0,0,.35));
     }
-}
-
-/* ===========================
-   INTRO SECTION
-   =========================== */
-
-.intro {
-    max-width: 900px;
-    margin: 100px auto;
-    text-align: center;
-    padding: 0 30px;
-    opacity: 0;
-    animation: sectionFade 2s ease-out forwards;
-    animation-delay: 0.8s;
-}
-
-.intro h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 3rem;
-    margin-bottom: 25px;
-    font-weight: 300;
-}
-
-.intro p {
-    line-height: 1.9;
-    color: #cfcfcf;
-    font-size: 1.05rem;
-}
-
-/* ===========================
-   SECTION FADE KEYFRAME
-   =========================== */
-
-@keyframes sectionFade {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
+    .eyebrow {
+      margin: 0 0 18px;
+      color: rgba(255,255,255,.82);
+      font-size: .72rem;
+      font-weight: 400;
+      letter-spacing: .30em;
+      line-height: 1.8;
+      text-transform: uppercase;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    h1 {
+      margin: 0 auto 18px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(3.1rem, 8vw, 5.7rem);
+      font-weight: 300;
+      line-height: .98;
+      letter-spacing: .01em;
+      text-shadow: 0 3px 30px rgba(0,0,0,.35);
     }
-}
-
-/* ===========================
-   FEATURE GRID
-   =========================== */
-
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-    padding: 50px 40px 120px;
-    max-width: 1300px;
-    margin: auto;
-}
-
-.feature-card {
-    position: relative;
-    overflow: hidden;
-    border-radius: 18px;
-    min-height: 420px;
-    cursor: pointer;
-    transition: transform 0.4s ease;
-    text-decoration: none;
-    color: white;
-}
-
-.feature-card:hover {
-    transform: translateY(-8px);
-}
-
-.feature-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: absolute;
-    inset: 0;
-    transition: transform 6s ease; /* slow drift */
-}
-
-.feature-card:hover img {
-    transform: scale(1.04) translateY(-4px);
-}
-
-.overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.15));
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 35px;
-}
-
-.overlay h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.2rem;
-    margin-bottom: 12px;
-    font-weight: 300;
-}
-
-.overlay p {
-    color: #d4d4d4;
-    line-height: 1.7;
-}
-
-/* ===========================
-   FOOTER
-   =========================== */
-
-footer {
-    background: #050505;
-    padding: 80px 30px;
-    text-align: center;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    opacity: 0;
-    animation: sectionFade 2s ease-out forwards;
-    animation-delay: 1.4s;
-}
-
-footer h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 3rem;
-    margin-bottom: 30px;
-    font-weight: 300;
-}
-
-.contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-}
-
-.contact-links a {
-    text-decoration: none;
-    color: white;
-    border: 1px solid rgba(255,255,255,0.25);
-    padding: 14px 24px;
-    border-radius: 999px;
-    transition: all 0.3s ease;
-}
-
-.contact-links a:hover {
-    background: white;
-    color: black;
-}
-
-.footer-note {
-    margin-top: 40px;
-    color: #888;
-    font-size: 0.9rem;
-}
-
-/* ===========================
-   MOBILE
-   =========================== */
-
-@media (max-width: 768px) {
-    .tagline {
-        font-size: 0.85rem;
-        letter-spacing: 2px;
+    .rule {
+      width: 54px;
+      height: 1px;
+      margin: 28px auto;
+      background: rgba(255,255,255,.72);
     }
-
-    .intro h2,
-    footer h2 {
-        font-size: 2.2rem;
+    .message {
+      max-width: 570px;
+      margin: 0 auto;
+      color: rgba(255,255,255,.88);
+      font-size: .96rem;
+      font-weight: 300;
+      line-height: 1.9;
     }
-
-    .feature-card {
-        min-height: 340px;
+    .contact-title {
+      margin: 38px 0 18px;
+      color: rgba(255,255,255,.78);
+      font-size: .69rem;
+      font-weight: 400;
+      letter-spacing: .25em;
+      text-transform: uppercase;
     }
-}
-</style>
-<link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v=3">
-<link rel="shortcut icon" type="image/png" href="/favicon.png?v=3">
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .links a {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border: 1px solid rgba(255,255,255,.58);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(8,12,20,.22);
+      font-size: .78rem;
+      font-weight: 400;
+      letter-spacing: .035em;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .links a:hover, .links a:focus-visible {
+      border-color: #fff;
+      background: rgba(255,255,255,.16);
+      transform: translateY(-2px);
+      outline: none;
+    }
+    footer {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      left: 20px;
+      color: rgba(255,255,255,.62);
+      font-size: .67rem;
+      letter-spacing: .08em;
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 520px) {
+      .page { padding: 32px 20px 56px; }
+      .content { padding-bottom: 32px; }
+      .logo { margin-bottom: 26px; }
+      .eyebrow { font-size: .62rem; letter-spacing: .22em; }
+      .message { font-size: .88rem; }
+      .links { flex-direction: column; align-items: stretch; max-width: 330px; margin: 0 auto; }
+      .links a { width: 100%; }
+      footer { font-size: .61rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
-
 <body>
-
-<section class="hero">
-    <img src="logo.png" alt="Allan Watson Photography" class="logo">
-    <p class="tagline">Capturing Hawke's Bay and Beyond</p>
-</section>
-
-<section class="intro">
-    <h2>Landscape • Nature • Astrophotography</h2>
-    <p>
-        Through dramatic light, atmospheric landscapes, and the beauty of the night sky,
-        Allan Watson Photography captures the mood and character of Hawke’s Bay and beyond.
-        From cinematic coastlines and waterfalls to deep-space astrophotography, each image
-        is created to evoke a sense of place, wonder, and timelessness.
-    </p>
-</section>
-
-<section class="feature-grid">
-
-    <a href="gallery.html" class="feature-card">
-        <img src="waterfall.jpg" alt="Photography Gallery">
-        <div class="overlay">
-            <h3>Explore Gallery</h3>
-            <p>View a curated collection of protected landscape, nature, and astrophotography
-               presented in a premium gallery experience.</p>
-        </div>
-    </a>
-
-    <a href="products.html" class="feature-card">
-        <img src="Ahuriri-Moon.jpg" alt="Photography Products">
-        <div class="overlay">
-            <h3>Fine Art & Products</h3>
-            <p>Discover future collections including calendars, digital downloads,
-               fine art prints, and special photography products.</p>
-        </div>
-    </a>
-
-</section>
-
-<footer>
-    <h2>Get In Touch</h2>
-
-    <div class="contact-links">
-        <a href="tel:0277264447">027 726 4447</a>
-        <a href="mailto:allanwatsonphotography@outlook.com">allanwatsonphotography@outlook.com</a>
-        <a href="https://instagram.com/allan39607" target="_blank">Instagram</a>
-    </div>
-
-    <div class="footer-note">© Allan Watson Photography</div>
-</footer>
-
+  <main class="page">
+    <section class="content" aria-labelledby="page-title">
+      <img class="logo" src="/logo.png" alt="Allan Watson Photography">
+      <p class="eyebrow">Capturing Hawke's Bay and Beyond</p>
+      <h1 id="page-title">Something special<br>is coming.</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="message">
+        We're refreshing our online home and building a new way to explore
+        and enjoy the photography of Hawke's Bay and beyond.
+        The new website is on its way. In the meantime, I'd love to hear from you.
+      </p>
+      <p class="contact-title">Get in touch</p>
+      <nav class="links" aria-label="Contact links">
+        <a href="mailto:allanwatsonphotography@outlook.com">Send an email</a>
+        <a href="tel:+64277264447">027 726 4447</a>
+        <a href="https://instagram.com/allan39607" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+      </nav>
+    </section>
+    <footer>© <span id="year">2026</span> Allan Watson Photography</footer>
+  </main>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>

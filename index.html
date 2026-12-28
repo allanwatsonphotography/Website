@@ -143,25 +143,7 @@
       letter-spacing: .08em;
     }
 
-    /* AWP cinematic brand reveal: deliberate, stroke-led signature */
-    .intro { position:fixed; inset:0; z-index:20; display:grid; place-items:center; overflow:hidden; background:#050505; opacity:1; transition:opacity 1.15s ease; }
-    .intro.is-leaving { opacity:0; pointer-events:none; }
-    .intro-mark { position:relative; width:min(76vw,520px); aspect-ratio:1; }
-    .intro-trace { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-    .intro-trace path { fill:none; stroke:#fff; stroke-width:10; stroke-linecap:round; stroke-linejoin:round; }
-    .intro-trace .s1 { stroke-dasharray:760; stroke-dashoffset:760; animation:write-one 2.0s ease .7s forwards; }
-    .intro-trace .s2 { stroke-dasharray:680; stroke-dashoffset:680; animation:write-two 1.8s ease 2.35s forwards; }
-    .intro-trace .s3 { stroke-dasharray:520; stroke-dashoffset:520; animation:write-three 1.55s ease 3.85s forwards; }
-    .intro-trace .s4 { stroke-dasharray:390; stroke-dashoffset:390; animation:write-four 1.35s ease 5.15s forwards; }
-    .intro-full { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; animation:logo-arrive 1.15s ease 6.65s forwards; }
-    .intro-skip { position:absolute; right:22px; bottom:20px; border:1px solid rgba(255,255,255,.35); border-radius:30px; padding:9px 15px; color:#fff; background:rgba(255,255,255,.06); font:500 11px Montserrat,sans-serif; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
-    @keyframes write-one { to { stroke-dashoffset:0; } }
-    @keyframes write-two { to { stroke-dashoffset:0; } }
-    @keyframes write-three { to { stroke-dashoffset:0; } }
-    @keyframes write-four { to { stroke-dashoffset:0; } }
-    @keyframes logo-arrive { 0% { opacity:0; transform:scale(.99); } 100% { opacity:1; transform:scale(1); } }
-    @media (prefers-reduced-motion:reduce) { .intro { display:none!important; } }
-\n    @keyframes appear {
+    @keyframes appear {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
@@ -180,19 +162,7 @@
     }
   </style>
 </head>
-<body>\n  <div class="intro" id="brand-intro" aria-label="Allan Watson Photography logo introduction">
-    <div class="intro-mark" aria-hidden="true">
-      <svg class="intro-trace" viewBox="0 0 1024 1024" role="presentation">
-        <path class="s1" d="M120 462 C153 423 188 365 228 316 C239 301 250 298 251 317 C252 351 214 426 189 476 C174 505 158 532 147 555 C180 510 220 460 255 418 C279 390 301 367 316 360 C330 354 335 374 326 397 C313 430 289 463 274 490 C302 459 333 425 365 410 C389 399 408 410 408 432 C408 451 394 470 384 488"/>
-        <path class="s2" d="M405 438 C430 419 451 416 466 429 C482 444 465 474 447 487 C429 500 411 497 407 483 C401 465 420 441 441 431 C461 421 483 428 493 445 C505 464 500 487 490 506 C477 530 459 545 444 551 C430 557 419 550 426 537 C439 512 472 482 493 455 C517 424 538 389 555 355 C568 329 577 309 587 302 C596 295 600 311 594 331 C581 373 564 418 548 457 C533 493 523 526 529 542"/>
-        <path class="s3" d="M550 468 C570 432 596 397 615 390 C633 384 638 406 627 432 C613 465 590 494 572 517 C557 537 553 553 564 555 C581 558 608 528 628 501 C650 471 675 425 694 382 C711 343 728 311 738 300 C747 291 750 307 743 330 C730 374 710 420 692 459 C677 492 666 523 676 539 C687 556 708 541 727 522"/>
-        <path class="s4" d="M696 456 C717 423 739 395 759 390 C779 385 786 407 772 431 C758 455 738 477 722 496 C707 514 706 531 719 537 C738 545 766 521 789 496 C812 472 832 451 851 447 C866 444 876 455 869 469 C862 483 846 495 833 505 C819 516 816 532 829 539 C848 549 877 526 901 501"/>
-      </svg>
-      <img class="intro-full" src="/logo.png" alt="">
-    </div>
-    <button class="intro-skip" id="intro-skip" type="button">Skip intro</button>
-  </div>
-  <main class="page">
+<body>\n    <main class="page">
     <section class="content" aria-labelledby="page-title">
       <img class="logo" src="/logo.png" alt="Allan Watson Photography">
       <p class="eyebrow">Capturing Hawke's Bay and Beyond</p>
@@ -214,29 +184,7 @@
   </main>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    (() => {
-      const intro = document.getElementById('brand-intro');
-      const skip = document.getElementById('intro-skip');
-      if (!intro || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        intro?.remove();
-        return;
-      }
-      const params = new URLSearchParams(window.location.search);
-      const replay = params.has('intro');
-      try {
-        if (sessionStorage.getItem('awp-intro-seen') && !replay) {
-          intro.remove();
-          return;
-        }
-        sessionStorage.setItem('awp-intro-seen', '1');
-      } catch (_) {}
-      const finish = () => {
-        intro.classList.add('is-leaving');
-        window.setTimeout(() => intro.remove(), 1250);
-      };
-      skip.addEventListener('click', finish, { once: true });
-      window.setTimeout(finish, 9500);
-    })();
+
   </script>
 </body>
 </html>

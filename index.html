@@ -142,7 +142,18 @@
       font-size: .67rem;
       letter-spacing: .08em;
     }
-    @keyframes appear {
+
+    /* AWP cinematic brand reveal */
+    .intro { position:fixed; inset:0; z-index:20; display:grid; place-items:center; overflow:hidden; background:#050505; opacity:1; transition:opacity .85s ease; }
+    .intro.is-leaving { opacity:0; pointer-events:none; }
+    .intro-mark { position:relative; width:min(76vw,520px); aspect-ratio:1; }
+    .intro-signature { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; clip-path:inset(29.5% 0 47% 0); animation:signature-write 2.45s cubic-bezier(.45,0,.25,1) .35s both; }
+    .intro-full { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; animation:logo-arrive 1.05s ease 2.65s both; }
+    .intro-skip { position:absolute; right:22px; bottom:20px; border:1px solid rgba(255,255,255,.35); border-radius:30px; padding:9px 15px; color:#fff; background:rgba(255,255,255,.06); font:500 11px Montserrat,sans-serif; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+    @keyframes signature-write { from { clip-path:inset(29.5% 100% 47% 0); } to { clip-path:inset(29.5% 0 47% 0); } }
+    @keyframes logo-arrive { 0% { opacity:0; transform:scale(.985); } 100% { opacity:1; transform:scale(1); } }
+    @media (prefers-reduced-motion:reduce) { .intro { display:none!important; } }
+\n    @keyframes appear {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
@@ -161,7 +172,7 @@
     }
   </style>
 </head>
-<body>
+<body>\n  <div class="intro" id="brand-intro" aria-label="Allan Watson Photography logo introduction">\n    <div class="intro-mark" aria-hidden="true">\n      <img class="intro-signature" src="/logo.png" alt="">\n      <img class="intro-full" src="/logo.png" alt="">\n    </div>\n    <button class="intro-skip" id="intro-skip" type="button">Skip intro</button>\n  </div>
   <main class="page">
     <section class="content" aria-labelledby="page-title">
       <img class="logo" src="/logo.png" alt="Allan Watson Photography">
